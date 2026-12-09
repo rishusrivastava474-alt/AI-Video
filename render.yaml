@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: space-consultant-ai-studio
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL          # Neon Postgres connection string
+        sync: false
+      - key: LLM_BASE_URL          # AI script writer for Prompt to Video (optional)
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: IMAGE_PROVIDER        # auto = free Pollinations, then Replicate if a token is set
+        value: auto
+      - key: POLLINATIONS_API_KEY  # optional: fast, reliable images (enter.pollinations.ai)
+        sync: false
+      - key: REPLICATE_API_TOKEN   # optional
+        sync: false
